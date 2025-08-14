@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* Branco */
+    --foreground: 240 10% 3.9%; /* Preto azulado escuro */
+    --card: 0 0% 100%; /* Branco */
+    --card-foreground: 240 10% 3.9%; /* Preto azulado escuro */
+    --popover: 0 0% 100%; /* Branco */
+    --popover-foreground: 240 10% 3.9%; /* Preto azulado escuro */
+    --primary: 221 83% 53%; /* Azul principal */
+    --primary-foreground: 0 0% 98%; /* Branco para texto sobre primário */
+    --secondary: 240 4.8% 95.9%; /* Cinza claro */
+    --secondary-foreground: 240 5.9% 10%; /* Preto azulado para texto sobre secundário */
+    --muted: 240 4.8% 95.9%; /* Cinza claro */
+    --muted-foreground: 0 0% 0%; /* Preto */
+    --accent: 240 4.8% 95.9%; /* Cinza claro */
+    --accent-foreground: 240 5.9% 10%; /* Preto azulado para texto sobre accent */
+    --destructive: 0 84.2% 60.2%; /* Vermelho para destrutivo */
+    --destructive-foreground: 0 0% 98%; /* Branco para texto sobre destrutivo */
+    --border: 240 5.9% 90%; /* Cinza claro para bordas */
+    --input: 240 5.9% 90%; /* Cinza claro para input */
+    --ring: 221 83% 53%; /* Azul principal para ring */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%; /* Preto azulado escuro */
+    --foreground: 0 0% 98%; /* Branco */
+    --card: 240 4.7% 11%; /* Cinza muito escuro */
+    --card-foreground: 0 0% 98%; /* Branco */
+    --popover: 240 4.7% 11%; /* Cinza muito escuro */
+    --popover-foreground: 0 0% 98%; /* Branco */
+    --primary: 221 83% 53%; /* Azul principal (pode manter ou ajustar para dark) */
+    --primary-foreground: 0 0% 98%; /* Branco para texto sobre primário */
+    --secondary: 240 3.7% 15.9%; /* Cinza escuro */
+    --secondary-foreground: 0 0% 98%; /* Branco para texto sobre secundário */
+    --muted: 240 3.7% 15.9%; /* Cinza escuro */
+    --muted-foreground: 240 5% 64.9%; /* Cinza claro para texto muted */
+    --accent: 240 3.7% 15.9%; /* Cinza escuro */
+    --accent-foreground: 0 0% 98%; /* Branco para texto sobre accent */
+    --destructive: 0 72.2% 50.6%; /* Vermelho mais escuro para destrutivo */
+    --destructive-foreground: 0 0% 98%; /* Branco para texto sobre destrutivo */
+    --border: 240 3.7% 15.9%; /* Cinza escuro para bordas */
+    --input: 240 3.7% 15.9%; /* Cinza escuro para input */
+    --ring: 221 83% 63%; /* Azul um pouco mais claro para ring no escuro */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.8) 100%);
+}
+
+.glass-effect {
+  background: hsla(var(--card) / 0.6); 
+  backdrop-filter: blur(8px);
+  border: 1px solid hsla(var(--border) / 0.3); 
+}
+
+.dark .glass-effect {
+  background: hsla(var(--card) / 0.7); /* Mais opaco no modo escuro para contraste */
+}
+
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px hsla(var(--foreground) / 0.07), 0 4px 6px -2px hsla(var(--foreground) / 0.05); 
+}
+
+.banner-slide {
+  animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.pulse-animation {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
